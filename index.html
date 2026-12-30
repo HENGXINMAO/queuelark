@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QueueLark · Agent scheduling lab</title>
+    <link rel="stylesheet" href="theme.css" />
+    <script defer src="kernel.js"></script>
+    <script defer src="planner.js"></script>
+    <script defer src="board.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <div class="brand">
+          <svg viewBox="0 0 52 47" width="45" height="44" aria-hidden="true">
+            <path
+              fill="#472eb3"
+              d="M0 0 37 17 47 10 52 12 45 16 36 31 8 47 18 30Z"
+            />
+            <path fill="#ff7547" d="M4 26 28 23 18 30Z" />
+            <path fill="#8e79ee" d="M0 0 37 17 28 23Z" /></svg
+          >QueueLark
+        </div>
+        <span class="runtime">Rust / WASM &nbsp; · &nbsp; offline</span>
+        <button id="edit">Edit workflow</button>
+        <button class="primary" id="save">
+          Export JSON <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="lead">
+        <section>
+          <small
+            ><i></i> AGENT SCHEDULER &nbsp;/&nbsp;
+            <span id="source">EXAMPLE 01</span></small
+          >
+          <h1 id="title">Visual review</h1>
+          <p id="facts"></p>
+        </section>
+        <div class="score">
+          <div><small>GREEDY</small><b id="from"></b></div>
+          <span aria-hidden="true">→</span>
+          <div><small>PLANNED</small><b id="finish"></b></div>
+          <div><small>TICKS SAVED</small><b id="saved"></b></div>
+        </div>
+      </div>
+      <div class="layout">
+        <article class="board">
+          <div class="strip">
+            <h2>Task timeline</h2>
+            <div class="switch">
+              <button id="base" aria-pressed="false">Greedy</button
+              ><button id="plan" aria-pressed="true">Planned</button>
+            </div>
+          </div>
+          <div class="chart" id="chart"></div>
+          <div id="foot"></div>
+        </article>
+        <aside>
+          <article id="inspect" aria-live="polite"></article>
+          <article id="what">
+            <small>WHAT IF</small>
+            <h2>Give each task its own tool</h2>
+            <p>
+              Remove contention and cooldown for one tool. Keep all other
+              constraints.
+            </p>
+            <label for="tool">Tool to duplicate</label>
+            <select id="tool"></select>
+            <div id="effect" aria-live="polite"></div>
+          </article>
+        </aside>
+      </div>
+      <footer>
+        <span id="stats"></span
+        ><span>One tick = one time unit &nbsp; / &nbsp; Simulation only</span>
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="editor-title">
+      <form id="form">
+        <h2 id="editor-title">Edit workflow</h2>
+        <p>
+          Enter 1–16 tasks. Tool values set cooldown ticks. All times are whole
+          numbers.
+        </p>
+        <label for="input">Workflow JSON</label>
+        <textarea spellcheck="false" id="input" required></textarea>
+        <label for="budget">Search budget in nodes</label>
+        <input
+          id="budget"
+          type="number"
+          min="0"
+          max="1000000"
+          required
+          value="50000"
+        />
+        <p role="alert" id="error"></p>
+        <div class="actions">
+          <button id="reset" type="button">Load example</button
+          ><button id="cancel" type="button">Cancel</button
+          ><button class="primary">Solve</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
